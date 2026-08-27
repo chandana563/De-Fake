@@ -14,9 +14,23 @@
 <div class="container">
 
     <!-- ===================== NAVBAR ===================== -->
-    <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 30px; margin-bottom: 30px;">
-        <img src="{{ url_for('static', filename='images/ai-face.png') }}" alt="De Fake Logo" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid #4FCBFF;">
-        <h2 style="margin: 0; color: #fff; font-weight: 700; letter-spacing: 3px; font-size: 22px;">DE FAKE</h2>
+    <!-- ===================== NAVBAR ===================== -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 30px; margin-bottom: 30px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{{ url_for('static', filename='images/ai-face.png') }}" alt="De Fake Logo" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid #4FCBFF; box-shadow: 0 0 15px rgba(79,203,255,0.4);">
+            <h2 style="margin: 0; color: #fff; font-weight: 700; letter-spacing: 3px; font-size: 22px;">DE FAKE</h2>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="/" style="color: #4FCBFF; text-decoration: none; font-weight: 600; font-size: 16px; text-shadow: 0 0 10px rgba(79,203,255,0.5);">HOME</a>
+            {% if current_user.is_authenticated %}
+                <a href="/detect" class="nav-detect-btn">DETECT</a>
+                <a href="/dashboard" style="color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; transition: 0.3s;" onmouseover="this.style.color='#4FCBFF'" onmouseout="this.style.color='#fff'">DASHBOARD</a>
+                <a href="/logout" style="color: #FF4B7A; text-decoration: none; font-weight: 600; font-size: 16px; padding: 8px 16px; border: 1px solid rgba(255,75,122,0.3); border-radius: 8px; background: rgba(255,75,122,0.1);">LOGOUT</a>
+            {% else %}
+                <a href="/login" style="color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; transition: 0.3s;" onmouseover="this.style.color='#4FCBFF'" onmouseout="this.style.color='#fff'">LOGIN</a>
+                <a href="/register" class="start-btn" style="padding: 10px 24px; font-size: 16px; border-radius: 12px; margin-bottom: 0;">REGISTER</a>
+            {% endif %}
+        </div>
     </div>
 
     <!-- ================= HERO SECTION ================= -->

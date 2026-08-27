@@ -5,7 +5,6 @@ import torchvision.models as models
 class VisionTransformer(nn.Module):
     def __init__(self, num_classes=2, freeze_backbone=False):
         super().__init__()
-        # Load pre-trained ViT
         self.vit = models.vit_b_16(weights=models.ViT_B_16_Weights.DEFAULT)
         
         if freeze_backbone:

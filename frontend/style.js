@@ -235,6 +235,11 @@ async function detectImage(){
     runDetection.innerHTML =
     "ANALYSING...";
 
+    const laser = document.getElementById("laserScanner");
+    const overlay = document.getElementById("scanningOverlay");
+    if(laser) laser.classList.add("active");
+    if(overlay) overlay.classList.add("active");
+
     const formData = new FormData();
 
     formData.append(
@@ -275,6 +280,11 @@ async function detectImage(){
         runDetection.innerHTML =
         "RUN DETECTION";
 
+        const laser = document.getElementById("laserScanner");
+        const overlay = document.getElementById("scanningOverlay");
+        if(laser) laser.classList.remove("active");
+        if(overlay) overlay.classList.remove("active");
+
     }
 
 }
@@ -294,6 +304,11 @@ function updateDashboard(data){
 
     runDetection.innerHTML =
     "RUN DETECTION";
+
+    const laser = document.getElementById("laserScanner");
+    const overlay = document.getElementById("scanningOverlay");
+    if(laser) laser.classList.remove("active");
+    if(overlay) overlay.classList.remove("active");
 
     const result = data.prediction;
 

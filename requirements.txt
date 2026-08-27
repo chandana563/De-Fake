@@ -5,3 +5,7 @@ numpy
 Pillow
 opencv-python-headless
 werkzeug
+Flask-SQLAlchemy
+Flask-Login
+Flask-Bcrypt
+psycopg2-binary
